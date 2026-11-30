@@ -1490,7 +1490,7 @@ seed_tables <- seed_counts %>%
 
 
 # =====================================================
-# 6️⃣ MEAN + SD + SE + CI (FROM CODE 3)
+# 6️⃣ MEAN + SD + SE + CI 
 # =====================================================
 
 summary_stats <- seed_counts %>%
@@ -2259,7 +2259,7 @@ for (seed in seeds) {
 
 
   # =====================================================
-  # THRESHOLDS (FROM CODE 2)
+  # THRESHOLDS 
   # =====================================================
 
   ref_means <- structure_results %>%
@@ -8055,7 +8055,7 @@ structure_results <- left_join(structure_results, struct_legend, by = c("Pop" = 
   thresh_BC1d <- 0.83
   thresh_F1   <- 0.64
 
-  # ---- Calculate wolf-side thresholds from data (same logic as Code 1)
+  # ---- Calculate wolf-side thresholds from data 
 
   mean_F1   <- mean(ref_means$mean_qDog[grepl("Sim-F1", ref_means$pop)])
   mean_BC1w  <- mean(ref_means$mean_qDog[grepl("Sim-BC1w", ref_means$pop)])
@@ -8069,13 +8069,13 @@ structure_results <- left_join(structure_results, struct_legend, by = c("Pop" = 
     )
   ])
 
-  # midpoint thresholds (same formula as Code 1)
+  # midpoint thresholds 
 
   thresh_BC1w  <- (mean_F1   + mean_BC1w)  / 2
   thresh_BC2w <- (mean_BC1w  + mean_BC2w) / 2
   thresh_wolf <- (mean_BC2w + mean_wolf) / 2
 
-  # apply same minimum cutoffs as in Code 1
+  # apply same minimum cutoffs 
 
   thresholds_raw <- c(
     BC2d  = thresh_BC2d,
@@ -8285,7 +8285,7 @@ for (seed in seeds) {
 
 
   # ----------------------------
-  # THRESHOLDS (from Code 2)
+  # THRESHOLDS
   # ----------------------------
 
   ref_means <- structure_results %>%
@@ -9253,7 +9253,7 @@ structure_results <- left_join(structure_results, struct_legend, by = c("Pop" = 
   thresh_BC1d <- 0.83
   thresh_F1   <- 0.64
 
-  # ---- Calculate wolf-side thresholds from data (same logic as Code 1)
+  # ---- Calculate wolf-side thresholds from data
 
   mean_F1   <- mean(ref_means$mean_qDog[grepl("Sim-F1", ref_means$pop)])
   mean_BC1w  <- mean(ref_means$mean_qDog[grepl("Sim-BC1w", ref_means$pop)])
@@ -9267,13 +9267,12 @@ structure_results <- left_join(structure_results, struct_legend, by = c("Pop" = 
     )
   ])
 
-  # midpoint thresholds (same formula as Code 1)
-
+  # midpoint thresholds 
   thresh_BC1w  <- (mean_F1   + mean_BC1w)  / 2
   thresh_BC2w <- (mean_BC1w  + mean_BC2w) / 2
   thresh_wolf <- (mean_BC2w + mean_wolf) / 2
 
-  # apply same minimum cutoffs as in Code 1
+  # apply minimum cutoffs
 
   thresholds_raw <- c(
     BC2d  = thresh_BC2d,
@@ -10533,7 +10532,7 @@ plot_error_rate <- function(metric_value, k_values) {
   if (metric_value == "FNR") {
 
     # Same limits for left and right plots
-    left_ylim <- c(9, 75)
+    left_ylim <- c(9, 77)
     left_breaks <- seq(0, 80, 10)
 
     right_ylim <- left_ylim
